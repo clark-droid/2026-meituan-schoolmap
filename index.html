@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>团子圈 - 大学城美食地图</title>
+  <meta name="theme-color" content="#FFD100" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="#home" class="logo">团子圈</a>
+    <nav class="nav">
+      <a href="#home" class="nav-link active">首页</a>
+      <a href="#map" class="nav-link">地图</a>
+      <a href="#discover" class="nav-link">发现</a>
+      <a href="#reviews" class="nav-link">学生说</a>
+    </nav>
+    <a href="javascript:void(0)" class="header-login" id="headerLogin">登录</a>
+  </header>
+
+  <main class="main">
+    <!-- 首页 -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <h1>今天吃什么？</h1>
+        <p class="tagline">来自本校同学的安利 or 拔草，真实更靠谱</p>
+        <div class="quick-actions">
+          <a href="#map" class="btn btn-primary">打开地图</a>
+          <a href="#discover" class="btn btn-secondary">发现榜单</a>
+        </div>
+      </div>
+      <div class="school-tags">
+        <span class="label">联盟高校</span>
+        <button type="button" class="school-tag" data-school="all">全部</button>
+        <button type="button" class="school-tag" data-school="A">A 校</button>
+        <button type="button" class="school-tag" data-school="B">B 校</button>
+        <button type="button" class="school-tag" data-school="C">C 校</button>
+        <button type="button" class="school-tag" data-school="D">D 校</button>
+      </div>
+      <div class="feature-cards">
+        <article class="feature-card">
+          <span class="feature-icon">🗺️</span>
+          <h3>美食地图</h3>
+          <p>一图看遍大学城周边餐厅，按学校、距离筛选</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">👍</span>
+          <h3>学生安利</h3>
+          <p>学长学姐真实点评，安利与拔草一目了然</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">💰</span>
+          <h3>人均参考</h3>
+          <p>学生价、聚餐价分开标，不超预算</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 地图页 -->
+    <section id="map" class="page map-page">
+      <div class="map-search-bar">
+        <span class="map-search-icon">🔍</span>
+        <input type="text" id="mapSearch" class="map-search-input" placeholder="输入地点搜周边" />
+      </div>
+      <div class="map-filter-chips">
+        <button type="button" class="map-chip active" data-filter="all">全部</button>
+        <button type="button" class="map-chip" data-filter="nearby">附近</button>
+        <button type="button" class="map-chip" data-filter="粤菜">粤菜</button>
+        <button type="button" class="map-chip" data-filter="highScore">高分餐厅</button>
+        <button type="button" class="map-chip" data-filter="奶茶">饮品</button>
+        <button type="button" class="map-chip" data-filter="川菜">川菜</button>
+        <button type="button" class="map-chip" data-filter="面食">面食</button>
+        <button type="button" class="map-chip" data-filter="快餐">快餐</button>
+      </div>
+      <div class="map-container">
+        <div class="map-zoom-controls">
+          <button type="button" class="map-zoom-btn" id="mapZoomIn" aria-label="放大">+</button>
+          <button type="button" class="map-zoom-btn" id="mapZoomOut" aria-label="缩小">−</button>
+        </div>
+        <div id="mapCanvas" class="map-canvas"></div>
+        <div id="mapMarkers" class="map-markers"></div>
+        <button type="button" class="map-fab" id="mapFab" aria-label="定位/更多">📍</button>
+      </div>
+      <div id="mapLegend" class="map-legend"></div>
+      <div class="map-bottom-sheet">
+        <div class="map-sheet-handle"></div>
+        <div class="map-sheet-header">
+          <span class="map-sheet-title">餐馆</span>
+          <button type="button" class="map-sheet-close" id="mapSheetClose" aria-label="收起">×</button>
+        </div>
+        <div class="map-sheet-filters">
+          <span class="map-sheet-filter"><span class="filter-icon">🔽</span> 筛选</span>
+          <span class="map-sheet-filter">排序方式 ▼</span>
+          <span class="map-sheet-filter tag">营业中</span>
+          <span class="map-sheet-filter tag">评分最高</span>
+          <span class="map-sheet-filter tag">3+条评价</span>
+        </div>
+        <ul id="mapSheetList" class="map-sheet-list"></ul>
+      </div>
+    </section>
+
+    <!-- 发现页 -->
+    <section id="discover" class="page">
+      <div class="filters">
+        <select id="filterSchool" class="select">
+          <option value="">全部学校</option>
+          <option value="A">A 校</option>
+          <option value="B">B 校</option>
+          <option value="C">C 校</option>
+          <option value="D">D 校</option>
+        </select>
+        <select id="filterCuisine" class="select">
+          <option value="">全部菜系</option>
+          <option value="川菜">川菜</option>
+          <option value="粤菜">粤菜</option>
+          <option value="面食">面食</option>
+          <option value="快餐">快餐</option>
+          <option value="奶茶">奶茶</option>
+        </select>
+        <select id="filterPrice" class="select">
+          <option value="">人均</option>
+          <option value="1">￥30 以下</option>
+          <option value="2">￥30–50</option>
+          <option value="3">￥50+</option>
+        </select>
+        <select id="filterVerdict" class="select">
+          <option value="">安利/拔草</option>
+          <option value="安利">仅安利</option>
+          <option value="拔草">仅拔草</option>
+        </select>
+      </div>
+      <ul id="restaurantList" class="restaurant-list"></ul>
+    </section>
+
+    <!-- 学生说 -->
+    <section id="reviews" class="page">
+      <p class="section-desc">来自本校同学的安利 or 拔草，真实更靠谱</p>
+      <div id="reviewFeed" class="review-feed"></div>
+    </section>
+  </main>
+
+  <!-- 餐厅详情弹层 -->
+  <div id="detailModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-content">
+      <button type="button" class="modal-close" data-close aria-label="关闭">×</button>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>团子圈 · 大学城美食地图 · 学生共建，真实分享</p>
+  </footer>
+  <nav class="bottom-nav" aria-label="主导航">
+    <a href="#home" class="bottom-nav-item" data-page="home">
+      <span class="bottom-nav-icon">🏠</span>
+      <span class="bottom-nav-label">首页</span>
+    </a>
+    <a href="#map" class="bottom-nav-item" data-page="map">
+      <span class="bottom-nav-icon">🗺️</span>
+      <span class="bottom-nav-label">地图</span>
+    </a>
+    <a href="#discover" class="bottom-nav-item" data-page="discover">
+      <span class="bottom-nav-icon">📋</span>
+      <span class="bottom-nav-label">发现</span>
+    </a>
+    <a href="#reviews" class="bottom-nav-item" data-page="reviews">
+      <span class="bottom-nav-icon">💬</span>
+      <span class="bottom-nav-label">学生说</span>
+    </a>
+  </nav>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
